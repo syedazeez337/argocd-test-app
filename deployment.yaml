@@ -1,0 +1,19 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fail-by-crash
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: fail-by-crash
+  template:
+    metadata:
+      labels:
+        app: fail-by-crash
+    spec:
+      containers:
+      - name: crash
+        image: does-not-exist:latest
+        ports:
+        - containerPort: 80
